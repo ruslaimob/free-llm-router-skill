@@ -28,7 +28,7 @@ Z.AI GLM Flash. See `providers.json` / README for limits and caveats
 1. **Never ask the user to paste an API key in chat.** Tell them to put keys in
    environment variables or a local `.env` file (see `.env.example`), which
    must never be committed (`.gitignore` already covers it).
-2. **Never print, log or commit real keys.** `doctor` masks keys; keep it that way.
+2. **Never print, log or commit real keys.** `doctor` reports only whether each key is set or missing and never shows any part of a key; keep it that way.
 3. **Check provider terms before use**: some free tiers are non-commercial
    (e.g. Cohere Trial, Adaption free plan), some may train on free-tier data
    (e.g. Kilo free/anonymous, some OpenRouter `:free` upstreams, Gemini free
@@ -42,7 +42,7 @@ Z.AI GLM Flash. See `providers.json` / README for limits and caveats
 ## Workflow for the agent
 
 1. Show options: `python3 free_llm_router.py list`
-2. Check what is already configured (masked, no network):
+2. Check what is already configured (set/missing only, no network):
    `python3 free_llm_router.py doctor`
 3. For missing providers, give the signup URL from `list`/`providers.json` and
    the exact env var name to set (e.g. `export GEMINI_API_KEY=...` in their
@@ -61,7 +61,7 @@ Z.AI GLM Flash. See `providers.json` / README for limits and caveats
 
 ```bash
 python3 free_llm_router.py list                 # providers, limits, caveats
-python3 free_llm_router.py doctor               # which env keys present (masked)
+python3 free_llm_router.py doctor               # which env keys are set (no key characters shown)
 python3 free_llm_router.py doctor --probe       # + one tiny live request
 python3 free_llm_router.py chat "prompt"        # failover chat
 python3 free_llm_router.py chat "prompt" --dry-run

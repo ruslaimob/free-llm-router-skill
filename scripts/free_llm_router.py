@@ -39,9 +39,8 @@ def load_providers(path: Optional[Path] = None) -> List[Dict[str, Any]]:
 def mask(value: Optional[str]) -> str:
     if not value:
         return "(missing)"
-    if len(value) <= 4:
-        return "****"
-    return value[:2] + "…" + value[-2:] + f" ({len(value)} chars)"
+    # Report only that a key is set. No character of the key is ever shown.
+    return "(set)"
 
 
 def is_configured(provider: Dict[str, Any], env: Optional[Dict[str, str]] = None) -> bool:
@@ -216,7 +215,7 @@ def cmd_list(args, providers) -> int:
 
 def cmd_doctor(args, providers) -> int:
     state = load_state(Path(args.state))
-    print("free-llm-router doctor — keys are masked, values never printed in full")
+    print("free-llm-router doctor — shows only whether each key is set; no key characters are printed")
     ok = 0
     for p in providers:
         val = os.environ.get(p["env_var"])
@@ -275,7 +274,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list", help="list providers, limits and caveats")
-    p_doc = sub.add_parser("doctor", help="check which env keys are present (masked)")
+    p_doc = sub.add_parser("doctor", help="check which env keys are set (no key characters shown)")
     p_doc.add_argument("--probe", action="store_true", help="also send one tiny live request")
     p_chat = sub.add_parser("chat", help="chat with automatic failover")
     p_chat.add_argument("prompt")

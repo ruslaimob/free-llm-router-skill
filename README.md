@@ -79,7 +79,7 @@ export OPENROUTER_API_KEY="..."    # from https://openrouter.ai/keys
 export GROQ_API_KEY="..."          # from https://console.groq.com/keys
 # ...see .env.example for all 9
 
-python3 free_llm_router.py doctor               # which keys present (masked)
+python3 free_llm_router.py doctor               # which keys are set (no key characters shown)
 python3 free_llm_router.py chat "Explain LLM failover in one sentence"
 python3 free_llm_router.py chat "hi" --provider groq
 python3 free_llm_router.py providers --json
@@ -99,23 +99,15 @@ Dry run — routing plan (no network, no key needed):
 
 **Claude Code**
 
-```bash
-mkdir -p ~/.claude/skills/free-llm-router
-cp SKILL.md ~/.claude/skills/free-llm-router/
-cp free_llm_router.py providers.json ~/.claude/skills/free-llm-router/
-```
-
-**Codex**
+The recommended way for every agent is the skills CLI shown at the top:
 
 ```bash
-mkdir -p ~/.codex/skills/free-llm-router
-cp SKILL.md free_llm_router.py providers.json ~/.codex/skills/free-llm-router/
+npx skills add ruslaimob/free-llm-router-skill
 ```
 
-**Cursor / OpenClaw / other SKILL.md tools**: copy this repo (or
-`skills/free-llm-router/SKILL.md` plus `free_llm_router.py` and
-`providers.json`) into your tool's skills directory, or point the agent at
-`SKILL.md` in this repo. The skill teaches the agent the safety rules:
+It installs `SKILL.md` together with `free_llm_router.py` and
+`providers.json`. **Cursor / OpenClaw / other SKILL.md tools** can also point
+the agent at `SKILL.md` in this repo. The skill teaches the agent the safety rules:
 never ask for keys in chat, never commit `.env`, warn about non-commercial /
 data-training free tiers, verify limits in the console.
 

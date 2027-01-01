@@ -76,7 +76,7 @@ export OPENROUTER_API_KEY="..."    # https://openrouter.ai/keys
 export GROQ_API_KEY="..."          # https://console.groq.com/keys
 # 其余见 .env.example
 
-python3 free_llm_router.py doctor                   # 检查哪些 Key 已配置（脱敏显示）
+python3 free_llm_router.py doctor                   # 检查哪些 Key 已配置（只显示已配置/未配置）
 python3 free_llm_router.py chat "用一句话解释大模型容灾切换"
 python3 free_llm_router.py chat "你好" --provider groq
 python3 free_llm_router.py providers --json
@@ -96,22 +96,14 @@ Dry run — routing plan (no network, no key needed):
 
 **Claude Code**
 
-```bash
-mkdir -p ~/.claude/skills/free-llm-router
-cp SKILL.md ~/.claude/skills/free-llm-router/
-cp free_llm_router.py providers.json ~/.claude/skills/free-llm-router/
-```
-
-**Codex**
+所有 Agent 都推荐使用 skills CLI 安装：
 
 ```bash
-mkdir -p ~/.codex/skills/free-llm-router
-cp SKILL.md free_llm_router.py providers.json ~/.codex/skills/free-llm-router/
+npx skills add ruslaimob/free-llm-router-skill
 ```
 
-**Cursor / OpenClaw / 其他兼容 SKILL.md 的工具**：把本仓库（或
-`skills/free-llm-router/SKILL.md` 加 `free_llm_router.py`、`providers.json`）
-复制到该工具的 skills 目录，或让 Agent 直接读取本仓库的 `SKILL.md`。
+它会把 `SKILL.md` 连同 `free_llm_router.py`、`providers.json` 一起装好。
+**Cursor / OpenClaw / 其他兼容 SKILL.md 的工具**也可以让 Agent 直接读取本仓库的 `SKILL.md`。
 Skill 内含安全规则：绝不在聊天里索要 Key、绝不提交 `.env`、提醒非商用 /
 数据训练类免费档风险、使用前到控制台核实额度。
 
