@@ -1,5 +1,11 @@
 # 免费大模型路由 Skill — 免绑卡免费 LLM API 自动容灾切换（Claude Code / Cursor / Codex / OpenClaw）
 
+![free-llm-router-skill hero](assets/hero.svg)
+
+```bash
+npx skills add ruslaimob/free-llm-router-skill
+```
+
 [English](README.md) | **中文说明**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
