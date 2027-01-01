@@ -1,5 +1,11 @@
 # Free LLM Router Skill — Free LLM APIs, No Credit Card, Automatic Failover for AI Agents
 
+![free-llm-router-skill hero](assets/hero.svg)
+
+```bash
+npx skills add ruslaimob/free-llm-router-skill
+```
+
 **English** | [中文说明](README_CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
